@@ -55,7 +55,7 @@ static const FreqConfig_t Freq_LUT[] = {
 };
 
 static const uint32_t ALLOWED_SAMPLES[] = {
-  100U, 200U, 500U, 1000U, 2000U, 5000U, 10000U, 20000U, 50000U, 100000U
+  100U, 200U, 500U, 1000U, 2000U, 5000U, 10000U, 20000U, 50000U, 100000U, 200000U, 500000U, 1000000U,  
 };
 
 static uint32_t Compute_Ring_Total_Count(uint32_t cndtr, uint32_t dma_isr)
