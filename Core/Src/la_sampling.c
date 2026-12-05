@@ -103,10 +103,6 @@ static void DMA_HalfConvCallback(DMA_HandleTypeDef *hdma)
 static void DMA_FullConvCallback(DMA_HandleTypeDef *hdma)
 {
   (void)hdma;
-  if (triggered_capture_active != 0U) {
-    dma_wrap_count++;
-    return;
-  }
 
   if (current_mode == MODE_STREAMING) {
     if (flag_full_ready != 0U) {
@@ -283,7 +279,7 @@ HAL_StatusTypeDef LA_Sampling_PrepareTriggered(uint8_t pre_trigger_pct)
   triggered_capture_active = 1U;
 
   hdma->XferHalfCpltCallback = NULL;
-  hdma->XferCpltCallback = DMA_FullConvCallback;
+  hdma->XferCpltCallback = NULL;
   DMA1->IFCR = DMA_IFCR_CGIF5;
 
   if (HAL_DMA_Start_IT(hdma,

@@ -207,6 +207,7 @@ void SysTick_Handler(void)
 void DMA1_Channel5_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel5_IRQn 0 */
+	/* Fast path for triggered circular capture; non-triggered mode uses HAL DMA callbacks. */
   if (LA_Sampling_OnDmaIRQ() != 0U) {
     return;
   }
