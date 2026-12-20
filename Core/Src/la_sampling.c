@@ -452,7 +452,6 @@ uint8_t LA_Sampling_CopyNextTriggeredStreamBlock(uint8_t *dst, uint16_t length)
 {
   uint32_t primask;
   uint32_t write_count;
-  uint32_t available;
   uint32_t start_idx;
   uint32_t first_part;
 
@@ -465,11 +464,10 @@ uint8_t LA_Sampling_CopyNextTriggeredStreamBlock(uint8_t *dst, uint16_t length)
   write_count = Read_DMA_Ring_Total_Count();
   __set_PRIMASK(primask);
 
-  available = write_count - ring_read_count;
-  if (available > LA_BUFFER_SIZE) {
+  if ((write_count - ring_read_count) > LA_BUFFER_SIZE) {
     return 2U;
   }
-  if (available < (uint32_t)length) {
+  if ((write_count - ring_read_count) < (uint32_t)length) {
     return 0U;
   }
 
